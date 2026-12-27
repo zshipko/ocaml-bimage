@@ -28,6 +28,8 @@ type 'a t =
   | Pair : 'a t * 'b t -> ('a * 'b) t
   | Shape : Input.index -> (int * int * int) t
   | Option : 'a t option -> 'a option t
+  | Parallel : Domainslib.Task.pool * 'a t * 'b t -> unit t
+  | And_then : 'a t * 'b t -> 'b t
 
 val prepare : int ref -> int ref -> 'a t -> Input.t -> 'a
 
@@ -88,6 +90,9 @@ val gaussian_blur : ?std:float -> ?input:Input.index -> int -> pixel t
 val sobel_x : ?input:Input.index -> unit -> pixel t
 val sobel_y : ?input:Input.index -> unit -> pixel t
 val sobel : ?input:Input.index -> unit -> pixel t
+
+val parallel : pool:Domainslib.Task.pool  -> 'a t -> 'b t -> unit t
+val and_then : 'a t -> 'b t -> 'b t
 
 val transform : ?input:Input.index -> Transform.t -> pixel t
 (** Apply a transformation *)

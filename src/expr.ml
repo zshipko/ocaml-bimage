@@ -26,6 +26,8 @@ type 'a t =
   | Pair : 'a t * 'b t -> ('a * 'b) t
   | Shape : Input.index -> (int * int * int) t
   | Option : 'a t option -> 'a option t
+  | Parallel : Domainslib.Task.pool * 'a t * 'b t -> unit t
+  | And_then : 'a t * 'b t -> 'b t
 
 let int i = Int i
 let float f = Float f
@@ -51,6 +53,8 @@ let float_of_int x = map (fun x -> Float (float_of_int x)) x
 let pixel_map f (px : 'c Pixel.t t) = map (fun px -> pixel @@ Pixel.map f px) px
 let default_input = function Some x -> x | None -> 0
 let image ?input () = Image (default_input input)
+let parallel ~pool a b = Parallel (pool, a, b)
+let and_then a b = And_then (a, b)
 
 let channels ?input () =
   map (fun (_, _, c) -> Int c) (Shape (default_input input))
@@ -342,6 +346,13 @@ let rec prepare : type a. int ref -> int ref -> a t -> Input.t -> a =
   | Shape index ->
       let (Any input) = inputs.(index) in
       Image.shape input
+  | And_then (a, b) ->
+      let _a = prepare x y a inputs in
+      prepare x y b inputs
+  | Parallel (pool, a, b) ->
+      let _ = Domainslib.Task.run pool @@ fun () -> prepare x y a inputs in
+      let _ = Domainslib.Task.run pool @@ fun () -> prepare x y b inputs in
+      ()
 
 let transform ?input t = Transform (default_input input, t)
 let kernel ?input k = Kernel (default_input input, k)

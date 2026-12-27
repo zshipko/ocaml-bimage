@@ -152,7 +152,11 @@ let map2 f img b =
   let dest = copy img in
   map2_inplace f dest b
 
-let for_each_pixel f ?(x = 0) ?(y = 0) ?width ?height img =
+type parallel_mode =
+  | Pixel of Domainslib.Task.pool option
+  | Row of Domainslib.Task.pool option
+
+let for_each_pixel f ?(x = 0) ?(y = 0) ?width ?height ?mode img =
   let width =
     match width with Some w -> min (img.width - x) w | None -> img.width - x
   in
@@ -161,15 +165,49 @@ let for_each_pixel f ?(x = 0) ?(y = 0) ?width ?height img =
     | Some h -> min (img.height - y) h
     | None -> img.height - y
   in
-  let px = empty_pixel img in
-  for j = y to y + height - 1 do
-    for i = x to x + width - 1 do
-      let px = get_pixel img ~dest:px i j in
-      f i j px
-    done
-  done
+  match mode with
+  | None ->
+      let px = empty_pixel img in
+      for j = y to y + height - 1 do
+        for i = x to x + width - 1 do
+          let px = get_pixel img ~dest:px i j in
+          f i j px
+        done
+      done
+  | Some (Pixel pool) ->
+      let pool =
+        match pool with
+        | None ->
+            Domainslib.Task.setup_pool
+              ~num_domains:(Domain.recommended_domain_count ())
+              ()
+        | Some p -> p
+      in
+      for j = y to y + height - 1 do
+        for i = x to x + width - 1 do
+          Domainslib.Task.run pool @@ fun () ->
+          let px = get_pixel img i j in
+          f i j px
+        done
+      done
+  | Some (Row pool) ->
+      let pool =
+        match pool with
+        | None ->
+            Domainslib.Task.setup_pool
+              ~num_domains:(Domain.recommended_domain_count ())
+              ()
+        | Some p -> p
+      in
+      for j = y to y + height - 1 do
+        Domainslib.Task.run pool @@ fun () ->
+        for i = x to x + width - 1 do
+          let px = get_pixel img i j in
+          f i j px
+        done
+      done
 
-let for_each f ?(x = 0) ?(y = 0) ?width ?height img =
+let for_each f ?(x = 0) ?(y = 0) ?width ?height ?mode img =
   let width =
     match width with Some w -> min (img.width - x) w | None -> img.width - x
   in
@@ -178,27 +216,61 @@ let for_each f ?(x = 0) ?(y = 0) ?width ?height img =
     | Some h -> min (img.height - y) h
     | None -> img.height - y
   in
-  for j = y to y + height - 1 do
-    for i = x to x + width - 1 do
-      let px = get_data img i j in
-      f i j px
-    done
-  done
+  match mode with
+  | None ->
+      for j = y to y + height - 1 do
+        for i = x to x + width - 1 do
+          let px = get_data img i j in
+          f i j px
+        done
+      done
+  | Some (Pixel pool) ->
+      let pool =
+        match pool with
+        | None ->
+            Domainslib.Task.setup_pool
+              ~num_domains:(Domain.recommended_domain_count ())
+              ()
+        | Some p -> p
+      in
+      for j = y to y + height - 1 do
+        for i = x to x + width - 1 do
+          Domainslib.Task.run pool @@ fun () ->
+          let px = get_data img i j in
+          f i j px
+        done
+      done
+  | Some (Row pool) ->
+      let pool =
+        match pool with
+        | None ->
+            Domainslib.Task.setup_pool
+              ~num_domains:(Domain.recommended_domain_count ())
+              ()
+        | Some p -> p
+      in
+      for j = y to y + height - 1 do
+        Domainslib.Task.run pool @@ fun () ->
+        for i = x to x + width - 1 do
+          let px = get_data img i j in
+          f i j px
+        done
+      done
 
-let convert_to ~dest img =
-  for_each_pixel
+let convert_to ?mode ~dest img =
+  for_each_pixel ?mode
     (fun x y px ->
       let rgb = Pixel.to_rgb px in
       let color = Pixel.of_rgb dest.color rgb in
       set_pixel dest x y color)
     img
 
-let convert k (c : 'c Color.t) img =
+let convert ?mode k (c : 'c Color.t) img =
   if Color.name img.color = Color.name c && Type.name img.ty = Type.name k then
     Obj.magic img (* Color/type are alreaddy checked, so this is safe *)
   else
     let dest = v k c img.width img.height in
-    convert_to ~dest img;
+    convert_to ?mode ~dest img;
     dest
 
 let avg ?(x = 0) ?(y = 0) ?width ?height img =

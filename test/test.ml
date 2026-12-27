@@ -15,7 +15,7 @@ let check name a b =
 let only_generate_images =
   try Unix.getenv "ONLY_GENERATE_IMAGES" = "1" with _ -> false
 
-let image_eq a b =
+let image_eq pool a b =
   if not only_generate_images then (
     let b =
       Stb.read_u8 (Image.color a) ("tests/test-" ^ b ^ ".png") |> Error.unwrap
@@ -25,7 +25,7 @@ let image_eq a b =
     check "image: same width" w w';
     check "image: same height" h h';
     check "image: same channels" c c';
-    Image.for_each
+    Image.for_each ~mode:(Row (Some pool))
       (fun x y px ->
         let px' = Image.get_data b x y in
         for i = 0 to c - 1 do
@@ -37,13 +37,13 @@ let image_eq a b =
 
 let test name f ~input ~output =
   ( name,
-    fun () ->
+    fun pool ->
       let start = Unix.gettimeofday () in
       ignore (f ~output input);
       let stop = Unix.gettimeofday () in
       Printf.printf "%s: %fsec\n" name (stop -. start);
       Stb.write ("test-" ^ name ^ ".png") output |> Error.unwrap;
-      image_eq output name;
+      image_eq pool output name;
       Gc.full_major ();
       Gc.minor () )
 
@@ -159,12 +159,13 @@ let tests =
 let () =
   let passed = ref 0 in
   let total = ref 0 in
+  let pool = Domainslib.Task.setup_pool ~num_domains:2 () in
   List.iter
     (fun (name, f) ->
       Printf.printf "-----\nRunning: %s\n" name;
       incr total;
       try
-        f ();
+        f pool;
         incr passed;
         Printf.printf "\tPassed\n%!"
       with exc -> Printexc.to_string exc |> Printf.printf "\tError: %s\n%!")

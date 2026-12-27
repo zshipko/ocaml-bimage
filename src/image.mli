@@ -1,5 +1,9 @@
 open Type
 
+type parallel_mode =
+  | Pixel of Domainslib.Task.pool option
+  | Row of Domainslib.Task.pool option
+
 type ('a, 'b, 'c) t = {
   width : int;
   height : int;
@@ -64,10 +68,10 @@ val color : ('a, 'b, 'c) t -> 'c Color.t
 val shape : ('a, 'b, 'c) t -> int * int * int
 (** Returns the width, height and channels *)
 
-val convert_to : dest:('d, 'e, 'f) t -> ('a, 'b, 'c) t -> unit
+val convert_to : ?mode:parallel_mode -> dest:('d, 'e, 'f) t -> ('a, 'b, 'c) t -> unit
 (** Convert an image to an existing image of another ty *)
 
-val convert : ('d, 'e) Type.t -> 'f Color.t -> ('a, 'b, 'c) t -> ('d, 'e, 'f) t
+val convert : ?mode:parallel_mode -> ('d, 'e) Type.t -> 'f Color.t -> ('a, 'b, 'c) t -> ('d, 'e, 'f) t
 (** Convert an image to a new image of another ty *)
 
 val unsafe_get : ('a, 'b, 'c) t -> int -> int -> int -> 'a
@@ -100,12 +104,15 @@ val get_data :
 val set_data : ('a, 'b, 'c) t -> int -> int -> ('a, 'b) Data.t -> unit
 (** [set_data image x y px] sets the value of [image] at ([x], [y]) to [px] *)
 
+
+
 val for_each :
   (int -> int -> ('a, 'b) Data.t -> unit) ->
   ?x:int ->
   ?y:int ->
   ?width:int ->
   ?height:int ->
+  ?mode:parallel_mode ->
   ('a, 'b, 'c) t ->
   unit
 (** Iterate over each pixel in an image, or a rectangle segment of an image
@@ -118,9 +125,12 @@ val for_each_pixel :
   ?y:int ->
   ?width:int ->
   ?height:int ->
+  ?mode:parallel_mode ->
   ('a, 'b, 'c) t ->
   unit
 (** Iterate over each pixel in an image *)
+
+
 
 val avg :
   ?x:int ->

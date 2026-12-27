@@ -10,7 +10,7 @@ let v ?(x = ref 0) ?(y = ref 0) expr : ('a, 'b, 'c) t =
         let y' = !y in
         let () =
           for x' = 0 to width - 1 do
-            x := x';
+            let () = x := x' in
             let px = op inputs |> Pixel.of_rgb output.color in
             Image.set_pixel output x' y' px
           done

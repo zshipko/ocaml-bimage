@@ -35,7 +35,7 @@ module Texture = struct
 
   let draw t window image =
     let () = GLFW.makeContextCurrent ~window:(Some window) in
-    let w, h = GLFW.getWindowSize ~window in
+    let w, h = GLFW.getFramebufferSize ~window in
     let () = draw t w h image.Image.data in
     GLFW.swapBuffers ~window
 end
@@ -49,18 +49,13 @@ module Window = struct
     mutable callback : ('a t -> unit) option;
   }
 
-  let init () =
-    GLFW.init ();
-    GLFW.windowHint ~hint:GLFW.ContextVersionMajor ~value:3;
-    GLFW.windowHint ~hint:GLFW.ContextVersionMinor ~value:0
-
   let image t = t.image
   let data t = t.data
   let set_data t data = t.data <- data
   let set_callback t f = t.callback <- f
 
   let rec create ?callback ?width ?height title image data =
-    init ();
+    GLFW.init ();
     let width = match width with Some x -> x | None -> image.Image.width in
     let height = match height with Some x -> x | None -> image.Image.height in
     let window = GLFW.createWindow ~width ~height ~title () in
@@ -79,23 +74,21 @@ module Window = struct
     let g _window i b keys = f window i b keys in
     ignore (GLFW.setMouseButtonCallback ~window:window.window ~f:(Some g))
 
-  let mouse_position t x y =
+   let mouse_position t x y =
     let win_w, win_h = GLFW.getWindowSize ~window:t.window in
-    let win_w, win_h = Float.of_int win_w, Float.of_int win_h in
+    let win_w, win_h = (Float.of_int win_w, Float.of_int win_h) in
     let (Any image) = t.image in
     let image_width = Float.of_int image.width in
     let image_height = Float.of_int image.height in
     let w_ratio = win_w /. image_width in
     let h_ratio = win_h /. image_height in
-    let ratio = if w_ratio < h_ratio then w_ratio  else h_ratio in
-    let x' =
-      Float.max (win_w -. Float.of_int t.texture.width) 0.0 /. 2.
-    in
-    let y' =
-      Float.max (win_h -. Float.of_int t.texture.height) 0.0 /. 2.
-    in
-    let x = Float.min (Float.max (x -. x') 0.0) win_w in
-    let y = Float.min (Float.max (y -. y') 0.0) win_h in
+    let ratio = if w_ratio < h_ratio then w_ratio else h_ratio in
+    let display_w = image_width *. ratio in
+    let display_h = image_height *. ratio in
+    let x' = Float.max (win_w -. display_w) 0.0 /. 2. in
+    let y' = Float.max (win_h -. display_h) 0.0 /. 2. in
+    let x = Float.min (Float.max (x -. x') 0.0) display_w in
+    let y = Float.min (Float.max (y -. y') 0.0) display_h in
     (x /. ratio, y /. ratio)
 
   let on_mouse_move f window =

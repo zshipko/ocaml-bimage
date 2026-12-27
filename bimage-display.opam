@@ -15,6 +15,7 @@ depends:
     "bimage" {= version}
     "glfw-ocaml" {>= "3.3.0"}
     "conf-glew"
+    "conf-libgl"
 ]
 
 build: [

@@ -1,7 +1,7 @@
 open Bimage
 
-let convert_command = ref "convert"
-let identify_command = ref "identify"
+let convert_command = ref "magick convert"
+let identify_command = ref "magick identify"
 
 let read (type color) ?(create = fun _name -> Image.v) t
     (module C : COLOR with type t = color) ?format filename =

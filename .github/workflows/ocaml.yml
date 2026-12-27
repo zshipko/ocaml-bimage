@@ -31,7 +31,7 @@ jobs:
       fail-fast: true
       matrix:
         ocaml-compiler:
-          - 5.2.0
+          - 5.5.2
         os:
           - macos-latest
           - ubuntu-latest

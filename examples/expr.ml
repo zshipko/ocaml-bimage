@@ -3,8 +3,8 @@ open Expr
 
 let a = Bimage_unix.Magick.read f32 rgb Sys.argv.(1) |> Error.unwrap
 
-(** Create an expression to get the average pixel for each pixel,
-    [~@] can be used to mark an [index] parameters *)
+(** Create an expression to get the average pixel for each pixel, [~@] can be
+    used to mark an [index] parameters *)
 let avg =
   func (input X Y) (fun _x _y px ->
       let f = Pixel.fold ( +. ) px 0.0 in

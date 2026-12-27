@@ -29,7 +29,7 @@ type 'a t =
   | Shape : Input.index -> (int * int * int) t
   | Option : 'a t option -> 'a option t
 
-val prepare: int ref -> int ref -> 'a t -> Input.t -> 'a
+val prepare : int ref -> int ref -> 'a t -> Input.t -> 'a
 
 val compute_at :
   ?x:int ref -> ?y:int ref -> pixel t -> Input.t -> int -> int -> pixel
@@ -80,7 +80,8 @@ val combine_kernel :
   Kernel.t t ->
   Kernel.t t ->
   pixel t
-(** Create a kernel expession using two kernels combined using the designated operation *)
+(** Create a kernel expession using two kernels combined using the designated
+    operation *)
 
 val kernel_3x3 : ?input:Input.index -> Kernel.t -> pixel t
 val gaussian_blur : ?std:float -> ?input:Input.index -> int -> pixel t

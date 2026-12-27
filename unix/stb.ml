@@ -164,4 +164,4 @@ let write filename image =
   | ext ->
       Error
         (`Msg
-          (Printf.sprintf "invalid file extension for writing image: %s" ext))
+           (Printf.sprintf "invalid file extension for writing image: %s" ext))

@@ -74,7 +74,7 @@ module Window = struct
     let g _window i b keys = f window i b keys in
     ignore (GLFW.setMouseButtonCallback ~window:window.window ~f:(Some g))
 
-   let mouse_position t x y =
+  let mouse_position t x y =
     let win_w, win_h = GLFW.getWindowSize ~window:t.window in
     let win_w, win_h = (Float.of_int win_w, Float.of_int win_h) in
     let (Any image) = t.image in

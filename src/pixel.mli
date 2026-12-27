@@ -50,8 +50,8 @@ val map : ?ignore_alpha:bool -> (float -> float) -> 'a t -> 'a t
 (** [map f x] executes [f] for each value in [x], returning a new Pixel.t *)
 
 val map_inplace : ?ignore_alpha:bool -> (float -> float) -> 'a t -> 'a t
-(** [map_inplace f x] executes [f] for each value in [x], assigning the new value to the same
-   *  index *)
+(** [map_inplace f x] executes [f] for each value in [x], assigning the new
+    value to the same * index *)
 
 val map2_inplace :
   ?ignore_alpha:bool -> (float -> float -> float) -> 'a t -> 'a t -> 'a t
@@ -59,7 +59,8 @@ val map2_inplace :
 
 val map2 :
   ?ignore_alpha:bool -> (float -> float -> float) -> 'a t -> 'a t -> 'a t
-(** [map2 f x y] executes [f] for each value in [x] and [y], returning a new Pixel.t *)
+(** [map2 f x y] executes [f] for each value in [x] and [y], returning a new
+    Pixel.t *)
 
 val fold : ?ignore_alpha:bool -> (float -> 'a -> 'a) -> 'b t -> 'a -> 'a
 (** Reduction over a pixel *)

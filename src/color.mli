@@ -11,7 +11,8 @@ module type COLOR = sig
   (** Returns the number of channels *)
 
   val has_alpha : t -> bool
-  (** Returns true when a color has an alpha channel, which will always be the last channel *)
+  (** Returns true when a color has an alpha channel, which will always be the
+      last channel *)
 
   val to_rgb : t -> floatarray -> floatarray
   (** Convert a color to RGB *)

@@ -55,7 +55,8 @@ val of_float : ('a, 'b) t -> float -> 'a
 (** [of_float k x] converts a float to a value of ty [k] *)
 
 val clamp : ('a, 'b) t -> float -> float
-(** Converts a float value to a value within the proper range for the given type *)
+(** Converts a float value to a value within the proper range for the given type
+*)
 
 val normalize : ('a, 'b) t -> float -> float
 (** Scales a value to the range 0.0-1.0 *)
@@ -80,4 +81,4 @@ val i32 : (int32, i32) t
 val i64 : (int64, i64) t
 val f32 : (float, f32) t
 val f64 : (float, f64) t
-val f16: (float, f16) t
+val f16 : (float, f16) t

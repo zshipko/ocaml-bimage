@@ -13,8 +13,8 @@ val combine : (float -> float -> float) -> t -> t -> t
 (** Joins two kernels using the given operation *)
 
 val of_array : ?norm:bool -> float array array -> t
-(** Create a kernel from an existing 2-dimensional float array. When [norm] is true,
-      the kernel will be normalized *)
+(** Create a kernel from an existing 2-dimensional float array. When [norm] is
+    true, the kernel will be normalized *)
 
 val to_array : t -> float array array
 (** Convert a kernel to a 2-dimensional float array *)
@@ -29,7 +29,8 @@ val sum : t -> float
 (** Get the sum of each value of a kernel *)
 
 val normalize : t -> t
-(** [normalize kernel] returns a kernel where each element has been divided by the sum of all elements *)
+(** [normalize kernel] returns a kernel where each element has been divided by
+    the sum of all elements *)
 
 val sobel_x : t
 (** Sobel kernel in the X direction onlu *)

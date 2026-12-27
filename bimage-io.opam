@@ -20,6 +20,8 @@ build: [
     ["dune" "build" "-p" name "-j" jobs]
 ]
 
+available: [ os-distribution != "alpine" ]
+
 synopsis: """
 Input/output for Bimage using OpenImageIO
 """

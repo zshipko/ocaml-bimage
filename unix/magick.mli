@@ -13,7 +13,8 @@ val read :
   ?format:string ->
   string ->
   (('a, 'b, 'c) Image.t, Error.t) result
-(** [read filename kind color] loads an image from [filename] on disk using the given [kind] and [color] *)
+(** [read filename kind color] loads an image from [filename] on disk using the
+    given [kind] and [color] *)
 
 val write :
   ?quality:int ->
@@ -39,9 +40,11 @@ val read_all :
 (** Read multiple images directly into an Input array *)
 
 val convert_command : string ref
-(** [convert_command] contains the command used to call out to ImageMagick/GraphicsMagick. For example,
-      if you'd like to use GraphicsMagick then set this to "gm convert" *)
+(** [convert_command] contains the command used to call out to
+    ImageMagick/GraphicsMagick. For example, if you'd like to use GraphicsMagick
+    then set this to "gm convert" *)
 
 val identify_command : string ref
-(** [identify_command] contains the command used to get information about image dimensions. It defaults to [itentify]
-   *  but if you'd like to use GraphicsMagick then set this to "gm identify" *)
+(** [identify_command] contains the command used to get information about image
+    dimensions. It defaults to [itentify] * but if you'd like to use
+    GraphicsMagick then set this to "gm identify" *)

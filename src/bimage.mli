@@ -6,7 +6,7 @@
 
 (** Image processing library
 
-    {e %%VERSION%% — {{:%%PKG_HOMEPAGE%% }homepage}} *)
+    {e %%VERSION%% — {{:%%PKG_HOMEPAGE%%}homepage}} *)
 
 open Bigarray
 (** {1 Bimage} *)
@@ -15,7 +15,8 @@ module type TYPE = Type.TYPE
 module type COLOR = Color.COLOR
 
 exception Unsupported
-(** Raised when attempting to use Bigarray types other than u8, u16, f32, f64, i32, i64*)
+(** Raised when attempting to use Bigarray types other than u8, u16, f32, f64,
+    i32, i64*)
 
 module Error = Error
 
@@ -98,10 +99,12 @@ module Data = Data
 (** [Data] provides some extra operations for [Bigarray.Array1] *)
 
 module Pixel = Pixel
-(** [Pixel] defines operations on individual pixels, which are stored as [floatarray] *)
+(** [Pixel] defines operations on individual pixels, which are stored as
+    [floatarray] *)
 
 module Image = Image
-(** [Image] defines an image type and functions that manipulate images directly *)
+(** [Image] defines an image type and functions that manipulate images directly
+*)
 
 type 'c image_u8 = (int, u8, 'c) Image.t
 type 'c image_u16 = (int, u16, 'c) Image.t

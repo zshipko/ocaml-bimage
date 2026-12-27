@@ -4,7 +4,7 @@
  (foreign_stubs
   (language cxx)
   (names input output spec)
-  (flags -std=c++17 -I/opt/homebrew/include))
+  (flags -fPIC -std=c++17 -I/opt/homebrew/include))
  (c_library_flags
-  (-L/opt/homebrew/lib -lOpenImageIO -lOpenImageIO_Util -lstdc++))
+  (-L/opt/homebrew/lib -fPIC -lOpenImageIO -lOpenImageIO_Util -lstdc++))
  (libraries bimage threads))

@@ -3,10 +3,10 @@
  (modules for_each expr compose)
  (libraries bimage-unix))
 
-(executables
- (names display)
- (modules display)
- (libraries bimage-unix bimage-io bimage-display))
+; (executables
+;  (names display)
+;  (modules display)
+;  (libraries bimage-unix bimage-io bimage-display))
 
 (alias
  (name examples)

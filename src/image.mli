@@ -17,7 +17,8 @@ val any : ('a, 'b, 'c) t -> any
 (** Make an image generic *)
 
 val v : ('a, 'b) Type.t -> 'c Color.t -> int -> int -> ('a, 'b, 'c) t
-(** [v ty color width height] makes a new image with the given [ty], [color] and dimensions *)
+(** [v ty color width height] makes a new image with the given [ty], [color] and
+    dimensions *)
 
 val random : ('a, 'b) Type.t -> 'c Color.t -> int -> int -> ('a, 'b, 'c) t
 val compare : ('a, 'b, 'c) t -> ('a, 'b, 'c) t -> int
@@ -27,10 +28,12 @@ val data : ('a, 'b, 'c) t -> ('a, 'b) Data.t
 (** Get image data *)
 
 val of_data : 'c Color.t -> int -> int -> ('a, 'b) Data.t -> ('a, 'b, 'c) t
-(** [of_data color width height data] makes a new image from existing image data with the given [ty], [color], and dimensions *)
+(** [of_data color width height data] makes a new image from existing image data
+    with the given [ty], [color], and dimensions *)
 
 val like : ('a, 'b, 'c) t -> ('a, 'b, 'c) t
-(** [like img] creates a new image with the same dimensions, color and ty as [img] *)
+(** [like img] creates a new image with the same dimensions, color and ty as
+    [img] *)
 
 val like_with_size : ('a, 'b, 'c) t -> int -> int -> ('a, 'b, 'c) t
 
@@ -67,7 +70,6 @@ val convert_to : dest:('d, 'e, 'f) t -> ('a, 'b, 'c) t -> unit
 val convert : ('d, 'e) Type.t -> 'f Color.t -> ('a, 'b, 'c) t -> ('d, 'e, 'f) t
 (** Convert an image to a new image of another ty *)
 
-
 val unsafe_get : ('a, 'b, 'c) t -> int -> int -> int -> 'a
 val unsafe_set : ('a, 'b, 'c) t -> int -> int -> int -> 'a -> unit
 
@@ -81,10 +83,12 @@ val get_f : ('a, 'b, 'c) t -> int -> int -> int -> float
 (** [get_f image x y c] returns the normalized float value at (x, y, c) *)
 
 val set_f : ('a, 'b, 'c) t -> int -> int -> int -> float -> unit
-(** Set a single channel of the given image at (x, y) using a normalized float value *)
+(** Set a single channel of the given image at (x, y) using a normalized float
+    value *)
 
 val get_pixel : ('a, 'b, 'c) t -> ?dest:'c Pixel.t -> int -> int -> 'c Pixel.t
-(** [get_pixel image x y] returns a pixel representation of [image] data at ([x], [y]) *)
+(** [get_pixel image x y] returns a pixel representation of [image] data at
+    ([x], [y]) *)
 
 val set_pixel : ('a, 'b, 'c) t -> int -> int -> 'c Pixel.t -> unit
 (** [set_pixel image x y px] sets the value of [image] at ([x], [y]) to [px] *)
@@ -104,9 +108,9 @@ val for_each :
   ?height:int ->
   ('a, 'b, 'c) t ->
   unit
-(** Iterate over each pixel in an image, or a rectangle segment of an image specified by [x], [y], [width],
-      and [height]. The data segment used in the callback is mutable and will write directly to the underlying
-      image data. *)
+(** Iterate over each pixel in an image, or a rectangle segment of an image
+    specified by [x], [y], [width], and [height]. The data segment used in the
+    callback is mutable and will write directly to the underlying image data. *)
 
 val for_each_pixel :
   (int -> int -> 'c Pixel.t -> unit) ->

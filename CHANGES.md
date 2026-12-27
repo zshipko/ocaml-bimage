@@ -1,3 +1,7 @@
+# v0.7.0
+- Fix bimage-display on macos
+- Use `magick convert` instead of `convert` for default
+
 # v0.6.0
 - Fixed `Bimage_display.Window.mouse_position`
 - Link against `libOpenImageIO_Util`

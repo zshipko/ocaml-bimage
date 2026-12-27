@@ -33,11 +33,12 @@ val map_inplace : ('a -> 'a) -> ('a, 'b) t -> ('a, 'b) t
 (** [map_inplace f data] runs [f] over each value of [data] *)
 
 val map2_inplace : ('a -> 'c -> 'a) -> ('a, 'b) t -> ('c, 'd) t -> ('a, 'b) t
-(** [map2_inplace f data1 data2] runs [f] over each value of [data1] and [data2] *)
+(** [map2_inplace f data1 data2] runs [f] over each value of [data1] and [data2]
+*)
 
 val slice : offs:int -> length:int -> ('a, 'b) t -> ('a, 'b) t
-(** [slice ~offs ~length data] extracts a section of [data] of [length]
-      values starting at index [offs] *)
+(** [slice ~offs ~length data] extracts a section of [data] of [length] values
+    starting at index [offs] *)
 
 val copy_to : dest:('a, 'b) t -> ('a, 'b) t -> unit
 (** [copy_to ~dest src] copies each value from [src] to [dest] *)

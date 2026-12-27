@@ -1,7 +1,32 @@
 open Bimage
 
-let convert_command = ref "convert"
-let identify_command = ref "identify"
+let command_exists cmd =
+  (* Determine path separator and executable check based on OS *)
+  let path_sep = if Sys.win32 then ';' else ':' in
+  let paths =
+    Sys.getenv_opt "PATH" |> Option.value ~default:""
+    |> String.split_on_char path_sep
+  in
+  let is_executable file =
+    try
+      Unix.access file [ Unix.X_OK ];
+      not (Sys.is_directory file)
+    with Unix.Unix_error _ | Sys_error _ -> false
+  in
+  List.exists
+    (fun dir ->
+      if dir = "" then false
+      else
+        let full_path = Filename.concat dir cmd in
+        is_executable full_path
+        || (Sys.win32 && is_executable (full_path ^ ".exe")))
+    paths
+
+let convert_command =
+  if command_exists "magick" then ref "magick convert" else ref "convert"
+
+let identify_command =
+  if command_exists "magick" then ref "magick identify" else ref "identity"
 
 let read (type color) ?(create = fun _name -> Image.v) t
     (module C : COLOR with type t = color) ?format filename =

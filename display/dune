@@ -1,10 +1,24 @@
+(executable
+ (name discover)
+ (modules discover)
+ (libraries dune-configurator))
+
+(rule
+ (targets c_flags.sexp c_library_flags.sexp)
+ (action
+  (run ./discover.exe)))
+
 (library
  (name bimage_display)
  (public_name bimage-display)
+ (modules bimage_display)
  (foreign_stubs
   (language c)
   (names window)
-  (flags -I/opt/homebrew/include))
+  (flags
+   (:standard
+    (:include c_flags.sexp))))
  (c_library_flags
-  (-lGL -lGLEW))
+  (:standard
+   (:include c_library_flags.sexp)))
  (libraries bimage glfw-ocaml))
